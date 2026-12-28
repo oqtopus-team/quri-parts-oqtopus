@@ -308,6 +308,30 @@ class TestOqtopusSamplingJob:
         assert json.loads(job.mitigation_details) == mitigation_details
         assert job.result().mitigation_details == job.mitigation_details
 
+    @pytest.mark.parametrize("details", [None, '{"ro_error_mitigation": {}}'])
+    def test_s3_mitigation_details(self, details: str | None):
+        payload: dict[str, object] = {"sampling": {"counts": {"00": 100}}}
+        if details is not None:
+            payload["mitigation_details"] = details
+        job_raw = OqtopusSamplingJobResult(
+            job_id="sampling-rem",
+            name="sampling-rem",
+            job_type="sampling",
+            status="succeeded",
+            device_id="qulacs",
+            shots=100,
+            job_info=client_models.JobsJobInfo(
+                input={"program": [qasm_data_with_measure]},
+                result=client_models.JobsS3JobResult.from_dict(payload),
+            ),
+        )
+        job = OqtopusSamplingJob(job=job_raw, client=get_dummy_client())
+
+        result = job.result()
+        assert result.counts == {0: 100}
+        assert job.mitigation_details == details
+        assert result.mitigation_details == details
+
     def test_refresh(self, mocker: MockerFixture):
         # Arrange
         mocker.patch(

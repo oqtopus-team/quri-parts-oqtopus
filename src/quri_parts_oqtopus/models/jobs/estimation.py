@@ -56,8 +56,7 @@ class OqtopusEstimationJob(OqtopusJobBase):
             raise BackendError(msg)
 
         # edit json for OqtopusEstimationResult
-        job_result = self.job_info["result"]
-        result = job_result["estimation"]
+        result = self.job_info["result"]["estimation"]
 
         return OqtopusEstimationResult(
             result,

@@ -20,6 +20,7 @@ class OqtopusSamplingResult(SamplingResult):
             If the keys of ``counts`` is expressed as a bit string,
             then ``properties`` is a mapping from the index of bit string
             to the index of the quantum circuit.
+        mitigation_details: Optional JSON string containing error mitigation details.
 
     Raises:
         ValueError: If ``counts`` does not exist in result.

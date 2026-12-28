@@ -63,8 +63,7 @@ class OqtopusSamplingJob(OqtopusJobBase):
             raise BackendError(msg)
 
         # edit json for OqtopusSamplingResult
-        job_result = self.job_info["result"]
-        result = job_result["sampling"]
+        result = self.job_info["result"]["sampling"]
         if isinstance(result["counts"], str):
             result["counts"] = json.loads(result["counts"])
         result["counts"] = Counter({

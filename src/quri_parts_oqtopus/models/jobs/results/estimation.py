@@ -6,6 +6,7 @@ class OqtopusEstimationResult:
 
     Args:
         result: A result of dict type.
+        mitigation_details: Optional JSON string containing error mitigation details.
 
     Raises:
         ValueError: If ``estimation`` does not exist in result.
