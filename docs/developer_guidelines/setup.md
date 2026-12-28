@@ -7,7 +7,7 @@ Install the following tools before starting development.
 
 | Tool                                        | Version  | Description                        |
 |---------------------------------------------|----------|------------------------------------|
-| [Python](https://www.python.org/downloads/) | >=3.10   | Python programming language        |
+| [Python](https://www.python.org/downloads/) | >=3.11   | Python programming language        |
 | [uv](https://docs.astral.sh/uv/)            | -        | Python package and project manager |
 | [Java](https://openjdk.org/)                | >=21.0.0 | Java programming language          |
 

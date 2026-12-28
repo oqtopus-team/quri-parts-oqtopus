@@ -8,7 +8,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-import datetime
+import datetime as dt
 import json
 import time
 from types import SimpleNamespace
@@ -106,8 +106,8 @@ def _to_result(
         job_info={
             "program": program,
             "transpile_result": {
-                "stats": '{"before": {"n_qubits": 2, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}, "after": {"n_qubits": 6, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}}',  # noqa: E501
-                "transpiled_program": 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;',  # noqa: E501
+                "stats": '{"before": {"n_qubits": 2, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}, "after": {"n_qubits": 6, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}}',  # ruff: ignore[line-too-long]
+                "transpiled_program": 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;',  # ruff: ignore[line-too-long]
                 "virtual_physical_mapping": '{"0": 0, "1": 1}',
             },
             "result": job_result,
@@ -119,10 +119,10 @@ def _to_result(
         simulator_info={},
         mitigation_info={},
         execution_time=5.123,
-        submitted_at=datetime.datetime(2000, 1, 2, 3, 4, 1),  # noqa: DTZ001
-        ready_at=datetime.datetime(2000, 1, 2, 3, 4, 2),  # noqa: DTZ001
-        running_at=datetime.datetime(2000, 1, 2, 3, 4, 3),  # noqa: DTZ001
-        ended_at=datetime.datetime(2000, 1, 2, 3, 4, 4),  # noqa: DTZ001
+        submitted_at=dt.datetime(2000, 1, 2, 3, 4, 1),  # ruff: ignore[call-datetime-without-tzinfo]
+        ready_at=dt.datetime(2000, 1, 2, 3, 4, 2),  # ruff: ignore[call-datetime-without-tzinfo]
+        running_at=dt.datetime(2000, 1, 2, 3, 4, 3),  # ruff: ignore[call-datetime-without-tzinfo]
+        ended_at=dt.datetime(2000, 1, 2, 3, 4, 4),  # ruff: ignore[call-datetime-without-tzinfo]
         client=get_dummy_client(),
     )
 
@@ -132,7 +132,7 @@ def get_dummy_job(status: str = "succeeded") -> OqtopusSamplingJobResult:
         status=status,
         job_type="sampling",
         program=[
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # noqa: E501
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # ruff: ignore[line-too-long]
         ],
         result={"counts": {"00": 490, "01": 10, "10": 20, "11": 480}},
     )
@@ -145,9 +145,9 @@ def get_dummy_multimanual_job(
         status=status,
         job_type="multi_manual",
         program=[
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;',  # noqa: E501
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[3] q;\nbit[3] c;\n\nh q[0];\ncx q[0], q[1];\nry(0.1) q[2];\nc = measure q;',  # noqa: E501
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;',  # noqa: E501
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;',  # ruff: ignore[line-too-long]
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[3] q;\nbit[3] c;\n\nh q[0];\ncx q[0], q[1];\nry(0.1) q[2];\nc = measure q;',  # ruff: ignore[line-too-long]
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;',  # ruff: ignore[line-too-long]
         ],
         result={
             "counts": {"0000": 490, "0001": 10, "0110": 20, "1111": 480},
@@ -164,7 +164,7 @@ def get_dummy_config() -> OqtopusConfig:
 
 
 def get_dummy_client() -> OqtopusClient:
-    return OqtopusClient(ClientConfig(base_url="dummy_url", api_token="dummy_token"))  # noqa: S106
+    return OqtopusClient(ClientConfig(base_url="dummy_url", api_token="dummy_token"))  # ruff: ignore[hardcoded-password-argument]
 
 
 class TestOqtopusSamplingResult:
@@ -259,15 +259,15 @@ class TestOqtopusSamplingJob:
         assert job.device_id == "demmy_device_id"
         assert job.shots == 1000
         assert job.job_info["program"] == [
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # noqa: E501
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # ruff: ignore[line-too-long]
         ]
         assert (
             job.job_info["transpile_result"]["stats"]
-            == '{"before": {"n_qubits": 2, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}, "after": {"n_qubits": 6, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}}'  # noqa: E501
+            == '{"before": {"n_qubits": 2, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}, "after": {"n_qubits": 6, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}}'  # ruff: ignore[line-too-long]
         )
         assert (
             job.job_info["transpile_result"]["transpiled_program"]
-            == 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;'  # noqa: E501
+            == 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;'  # ruff: ignore[line-too-long]
         )
         assert (
             job.job_info["transpile_result"]["virtual_physical_mapping"]
@@ -281,10 +281,10 @@ class TestOqtopusSamplingJob:
         assert job.simulator_info == {}
         assert job.mitigation_info == {}
         assert job.execution_time == pytest.approx(5.123)
-        assert job.submitted_at == datetime.datetime(2000, 1, 2, 3, 4, 1)  # noqa: DTZ001
-        assert job.ready_at == datetime.datetime(2000, 1, 2, 3, 4, 2)  # noqa: DTZ001
-        assert job.running_at == datetime.datetime(2000, 1, 2, 3, 4, 3)  # noqa: DTZ001
-        assert job.ended_at == datetime.datetime(2000, 1, 2, 3, 4, 4)  # noqa: DTZ001
+        assert job.submitted_at == dt.datetime(2000, 1, 2, 3, 4, 1)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.ready_at == dt.datetime(2000, 1, 2, 3, 4, 2)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.running_at == dt.datetime(2000, 1, 2, 3, 4, 3)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.ended_at == dt.datetime(2000, 1, 2, 3, 4, 4)  # ruff: ignore[call-datetime-without-tzinfo]
 
     def test_mitigation_details(self):
         mitigation_details = {
@@ -549,7 +549,7 @@ class TestOqtopusConfig:
 
         # Assert
         assert actual.url == "default_url"
-        assert actual.api_token == "default_api_token"  # noqa: S105
+        assert actual.api_token == "default_api_token"  # ruff: ignore[hardcoded-password-string]
         assert actual.proxy is None
 
     def test_from_file__section(self, mocker: MockerFixture):
@@ -561,7 +561,7 @@ class TestOqtopusConfig:
 
         # Assert
         assert actual.url == "test_url"
-        assert actual.api_token == "test_api_token"  # noqa: S105
+        assert actual.api_token == "test_api_token"  # ruff: ignore[hardcoded-password-string]
         assert actual.proxy is None
 
     def test_from_file__optional(self, mocker: MockerFixture):
@@ -573,7 +573,7 @@ class TestOqtopusConfig:
 
         # Assert
         assert actual.url == "test_url"
-        assert actual.api_token == "test_api_token"  # noqa: S105
+        assert actual.api_token == "test_api_token"  # ruff: ignore[hardcoded-password-string]
         assert actual.proxy == "https://testproxy:port"
 
     def test_from_file_sse_container(self):
@@ -606,7 +606,7 @@ class TestOqtopusConfig:
 
         # Assert
         assert actual.url == "dummy_url"
-        assert actual.api_token == "dummy_api_token"  # noqa: S105
+        assert actual.api_token == "dummy_api_token"  # ruff: ignore[hardcoded-password-string]
         assert actual.proxy == "https://dummy:1234"
 
 
@@ -628,9 +628,9 @@ class TestOqtopusSamplingBackend:
         backend = OqtopusSamplingBackend()
 
         # Assert
-        assert backend._client.base_url == "dummy_url"  # noqa: SLF001
-        assert backend._client._config.api_token == "dummy_api_token"  # noqa: S105, SLF001
-        assert backend._client._config.proxy == "https://dummy:1234"  # noqa: SLF001
+        assert backend._client.base_url == "dummy_url"  # ruff: ignore[private-member-access]
+        assert backend._client._config.api_token == "dummy_api_token"  # ruff: ignore[hardcoded-password-string, private-member-access]
+        assert backend._client._config.proxy == "https://dummy:1234"  # ruff: ignore[private-member-access]
 
     def test_init__explicit_config_uses_proxy_env_fallback(self, mocker: MockerFixture):
         # Arrange
@@ -640,7 +640,7 @@ class TestOqtopusSamplingBackend:
         backend = OqtopusSamplingBackend(OqtopusConfig("dummy_url", "dummy_api_token"))
 
         # Assert
-        assert backend._client._config.proxy == "https://env-proxy:1234"  # noqa: SLF001
+        assert backend._client._config.proxy == "https://env-proxy:1234"  # ruff: ignore[private-member-access]
 
     def test_init__explicit_config_proxy_takes_precedence(self, mocker: MockerFixture):
         # Arrange
@@ -656,7 +656,7 @@ class TestOqtopusSamplingBackend:
         )
 
         # Assert
-        assert backend._client._config.proxy == "https://config-proxy:1234"  # noqa: SLF001
+        assert backend._client._config.proxy == "https://config-proxy:1234"  # ruff: ignore[private-member-access]
 
     def test_init__without_proxy_keeps_none(self, mocker: MockerFixture):
         # Arrange
@@ -666,7 +666,7 @@ class TestOqtopusSamplingBackend:
         backend = OqtopusSamplingBackend(OqtopusConfig("dummy_url", "dummy_api_token"))
 
         # Assert
-        assert backend._client._config.proxy is None  # noqa: SLF001
+        assert backend._client._config.proxy is None  # ruff: ignore[private-member-access]
 
     def test_submit_job_passes_env_proxy_to_storage(self, mocker: MockerFixture):
         # Arrange
@@ -686,9 +686,9 @@ class TestOqtopusSamplingBackend:
                 return "submit"
 
         def fake_initialize_rest_api(client: object) -> None:
-            client._job_api = FakeJobApi()  # type: ignore[attr-defined]  # noqa: SLF001
+            client._job_api = FakeJobApi()  # type: ignore[attr-defined]  # ruff: ignore[private-member-access]
 
-        async def fake_call_rest(  # noqa: RUF029
+        async def fake_call_rest(  # ruff: ignore[unused-async]
             _client: object, call: object
         ) -> object:
             if call == "register":
@@ -705,7 +705,7 @@ class TestOqtopusSamplingBackend:
                 return client_models.SuccessSuccessResponse(message="ok")
             raise AssertionError(call)
 
-        async def fake_upload(  # noqa: RUF029
+        async def fake_upload(  # ruff: ignore[unused-async]
             _presigned_url: client_models.JobsJobInfoUploadPresignedURL,
             _data: dict[str, object],
             *,
@@ -730,7 +730,7 @@ class TestOqtopusSamplingBackend:
         backend = OqtopusSamplingBackend(OqtopusConfig("dummy_url", "dummy_api_token"))
 
         # Act
-        backend._client.submit_job(  # noqa: SLF001
+        backend._client.submit_job(  # ruff: ignore[private-member-access]
             OqtopusJobSpec.sampling(
                 device_id="dummy_device_id",
                 program="OPENQASM 3; qubit[1] q;",
@@ -762,9 +762,9 @@ class TestOqtopusSamplingBackend:
         backend = OqtopusSamplingBackend()
 
         # Assert
-        assert backend._client.base_url == "fake_url"  # noqa: SLF001
-        assert backend._client._config.api_token == "fake_token"  # noqa: S105, SLF001
-        assert backend._client._config.proxy == "https://fake_proxy"  # noqa: SLF001
+        assert backend._client.base_url == "fake_url"  # ruff: ignore[private-member-access]
+        assert backend._client._config.api_token == "fake_token"  # ruff: ignore[hardcoded-password-string, private-member-access]
+        assert backend._client._config.proxy == "https://fake_proxy"  # ruff: ignore[private-member-access]
 
     def test_sample(self, mocker: MockerFixture):
         # Arrange
@@ -804,11 +804,11 @@ class TestOqtopusSamplingBackend:
         assert job.device_id == "demmy_device_id"
         assert job.shots == 1000
         assert job.job_info["program"] == [
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # noqa: E501
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # ruff: ignore[line-too-long]
         ]
         assert (
             job.job_info["transpile_result"]["transpiled_program"]
-            == 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;'  # noqa: E501
+            == 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;'  # ruff: ignore[line-too-long]
         )
         assert job.result().counts == {0: 490, 1: 10, 2: 20, 3: 480}
         assert job.transpiler_info == {
@@ -818,10 +818,10 @@ class TestOqtopusSamplingBackend:
         assert job.simulator_info == {}
         assert job.mitigation_info == {}
         assert job.execution_time == pytest.approx(5.123)
-        assert job.submitted_at == datetime.datetime(2000, 1, 2, 3, 4, 1)  # noqa: DTZ001
-        assert job.ready_at == datetime.datetime(2000, 1, 2, 3, 4, 2)  # noqa: DTZ001
-        assert job.running_at == datetime.datetime(2000, 1, 2, 3, 4, 3)  # noqa: DTZ001
-        assert job.ended_at == datetime.datetime(2000, 1, 2, 3, 4, 4)  # noqa: DTZ001
+        assert job.submitted_at == dt.datetime(2000, 1, 2, 3, 4, 1)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.ready_at == dt.datetime(2000, 1, 2, 3, 4, 2)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.running_at == dt.datetime(2000, 1, 2, 3, 4, 3)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.ended_at == dt.datetime(2000, 1, 2, 3, 4, 4)  # ruff: ignore[call-datetime-without-tzinfo]
         mock_obj.assert_called_once()
 
     def test_sample_circuit_array(self, mocker: MockerFixture):
@@ -941,15 +941,15 @@ class TestOqtopusSamplingBackend:
         assert job.device_id == "demmy_device_id"
         assert job.shots == 1000
         assert job.job_info["program"] == [
-            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # noqa: E501
+            'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\nbit[2] c;\n\nh q[0];\ncx q[0], q[1];\nc = measure q;'  # ruff: ignore[line-too-long]
         ]
         assert (
             job.job_info["transpile_result"]["stats"]
-            == '{"before": {"n_qubits": 2, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}, "after": {"n_qubits": 6, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}}'  # noqa: E501
+            == '{"before": {"n_qubits": 2, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}, "after": {"n_qubits": 6, "n_gates": 4, "n_gates_1q": 3, "n_gates_2q": 1, "depth": 4}}'  # ruff: ignore[line-too-long]
         )
         assert (
             job.job_info["transpile_result"]["transpiled_program"]
-            == 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;'  # noqa: E501
+            == 'OPENQASM 3; include "stdgates.inc"; qubit[2] q; bit[2] c; rz(1.5707963267948932) q[0]; sx q[0]; rz(1.5707963267948966) q[0]; cx q[0], q[1]; c = measure q;'  # ruff: ignore[line-too-long]
         )
         assert (
             job.job_info["transpile_result"]["virtual_physical_mapping"]
@@ -963,7 +963,7 @@ class TestOqtopusSamplingBackend:
         assert job.simulator_info == {}
         assert job.mitigation_info == {}
         assert job.execution_time == pytest.approx(5.123)
-        assert job.submitted_at == datetime.datetime(2000, 1, 2, 3, 4, 1)  # noqa: DTZ001
-        assert job.ready_at == datetime.datetime(2000, 1, 2, 3, 4, 2)  # noqa: DTZ001
-        assert job.running_at == datetime.datetime(2000, 1, 2, 3, 4, 3)  # noqa: DTZ001
-        assert job.ended_at == datetime.datetime(2000, 1, 2, 3, 4, 4)  # noqa: DTZ001
+        assert job.submitted_at == dt.datetime(2000, 1, 2, 3, 4, 1)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.ready_at == dt.datetime(2000, 1, 2, 3, 4, 2)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.running_at == dt.datetime(2000, 1, 2, 3, 4, 3)  # ruff: ignore[call-datetime-without-tzinfo]
+        assert job.ended_at == dt.datetime(2000, 1, 2, 3, 4, 4)  # ruff: ignore[call-datetime-without-tzinfo]

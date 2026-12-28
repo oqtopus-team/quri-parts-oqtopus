@@ -6,7 +6,7 @@ from typing import Any
 class DateTimeEncoder(json.JSONEncoder):
     """JSONEncoder supporting `datetime.datetime`."""
 
-    def default(self, obj: Any) -> Any:  # noqa: ANN401
+    def default(self, obj: Any) -> Any:  # ruff: ignore[any-type]
         """Serialize object.
 
         Args:

@@ -41,7 +41,7 @@ def test_estimation_result_keeps_mitigation_details():
         },
     )
     client = OqtopusClient(
-        ClientConfig(base_url="dummy_url", api_token="dummy_token")  # noqa: S106
+        ClientConfig(base_url="dummy_url", api_token="dummy_token")  # ruff: ignore[hardcoded-password-argument]
     )
     job = OqtopusEstimationJob(job=job_raw, client=client)
 

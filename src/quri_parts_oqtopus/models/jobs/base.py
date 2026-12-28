@@ -53,7 +53,7 @@ def _to_json_string(value: object) -> str | None:
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
-class OqtopusJobBase(OqtopusModelBase):  # noqa: PLR0904
+class OqtopusJobBase(OqtopusModelBase):  # ruff: ignore[too-many-public-methods]
     """A base class for OQTOPUS jobs.
 
     This class provides common functions for OQTOPUS jobs.

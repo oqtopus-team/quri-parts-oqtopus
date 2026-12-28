@@ -32,32 +32,17 @@ class OqtopusConfig:
 
     @property
     def url(self) -> str:
-        """Return the url.
-
-        Returns:
-            str: the url to access OCTOPUS Cloud.
-
-        """
+        """The base URL for OQTOPUS Cloud."""
         return self._url
 
     @property
     def api_token(self) -> str:
-        """Return the API token.
-
-        Returns:
-            str: the API token to access OCTOPUS Cloud.
-
-        """
+        """The API token for OQTOPUS Cloud."""
         return self._api_token
 
     @property
     def proxy(self) -> str | None:
-        """Return the proxy.
-
-        Returns:
-            str | None: the proxy to access OCTOPUS Cloud.
-
-        """
+        """The proxy URL for OQTOPUS Cloud, if configured."""
         return self._proxy
 
     @staticmethod

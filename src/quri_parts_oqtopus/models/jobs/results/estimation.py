@@ -40,17 +40,17 @@ class OqtopusEstimationResult:
 
     @property
     def exp_value(self) -> float | None:
-        """Returns the expectation value."""
+        """The estimated expectation value."""
         return self._result.get("exp_value")
 
     @property
     def stds(self) -> float | None:
-        """Returns the  standard deviation."""
+        """The standard deviation of the estimate."""
         return self._result.get("stds")
 
     @property
     def mitigation_details(self) -> str | None:
-        """Returns opaque error-mitigation details encoded as JSON."""
+        """The error mitigation details as a JSON string, or None if unavailable."""
         return self._mitigation_details
 
     def __repr__(self) -> str:

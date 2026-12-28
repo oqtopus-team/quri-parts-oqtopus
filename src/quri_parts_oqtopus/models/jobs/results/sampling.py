@@ -70,17 +70,17 @@ class OqtopusSamplingResult(SamplingResult):
 
     @property
     def counts(self) -> SamplingCounts:
-        """Returns the dict input for the counts."""
+        """The number of shots for each measurement outcome."""
         return self._counts
 
     @property
     def divided_counts(self) -> dict | None:
-        """Returns divided_counts."""
+        """The measurement counts for each circuit, if available."""
         return self._divided_counts
 
     @property
     def mitigation_details(self) -> str | None:
-        """Returns opaque error-mitigation details encoded as JSON."""
+        """The error mitigation details as a JSON string, or None if unavailable."""
         return self._mitigation_details
 
     def __repr__(self) -> str:

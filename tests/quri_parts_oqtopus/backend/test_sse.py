@@ -176,7 +176,7 @@ def get_dummy_config() -> OqtopusConfig:
 
 
 def get_dummy_client() -> OqtopusClient:
-    return OqtopusClient(ClientConfig(base_url="dummy_url", api_token="dummy_token"))  # noqa: S106
+    return OqtopusClient(ClientConfig(base_url="dummy_url", api_token="dummy_token"))  # ruff: ignore[hardcoded-password-argument]
 
 
 @pytest.fixture
@@ -230,7 +230,7 @@ def temp_python() -> Generator[Path, None, None]:
         temp_dir.cleanup()
 
 
-class TestOqtopusSseBackend:  # noqa: PLR0904
+class TestOqtopusSseBackend:  # ruff: ignore[too-many-public-methods]
     def test_init(self) -> None:
         # Arrange
         config = get_dummy_config()
@@ -240,7 +240,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
 
         # Assert
         assert sse_job.config == config
-        assert sse_job._client.base_url == config.url  # noqa: SLF001
+        assert sse_job._client.base_url == config.url  # ruff: ignore[private-member-access]
 
     def test_init_default(self, mocker: MockerFixture) -> None:
         # Arrange
@@ -255,7 +255,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
 
         # Assert
         assert sse_job.config == config
-        assert sse_job._client.base_url == config.url  # noqa: SLF001
+        assert sse_job._client.base_url == config.url  # ruff: ignore[private-member-access]
         mock_obj.assert_called_once()
 
     def test_run_sse_sampling(self, mocker: MockerFixture, temp_python: Path) -> None:
@@ -272,7 +272,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
                 job_result=get_sampling_job_result(job_id="dummy_sampling"),
             ),
         )
-        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # noqa: E501
+        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # ruff: ignore[line-too-long]
         temp_python.write_bytes(read_data)
 
         sse_job = OqtopusSseBackend(get_dummy_config())
@@ -304,7 +304,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
                 job_result=get_estimation_job_result(job_id="dummy_estimation"),
             ),
         )
-        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # noqa: E501
+        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # ruff: ignore[line-too-long]
         temp_python.write_bytes(read_data)
 
         sse_job = OqtopusSseBackend(get_dummy_config())
@@ -358,7 +358,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
 
     def test_run_largefile(self, mocker: MockerFixture, temp_python: Path) -> None:
         # Arrange
-        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # noqa: E501
+        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # ruff: ignore[line-too-long]
         mocker.patch(
             "quri_parts_oqtopus.backend.jobs.sse.Path.open",
             new_callable=mocker.mock_open,
@@ -382,7 +382,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         self, mocker: MockerFixture, temp_python: Path
     ) -> None:
         # Arrange
-        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # noqa: E501
+        read_data = b'OPENQASM 3;\ninclude "stdgates.inc";\nqubit[2] q;\n\nh q[0];\ncx q[0], q[1];'  # ruff: ignore[line-too-long]
         temp_python.write_bytes(read_data)
         mock_submit_job = mocker.patch(
             "oqtopus_client.OqtopusClient.submit_job",
@@ -434,7 +434,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
             job=get_dummy_job_result(job_id=job_id),
             client=wait_client,  # type: ignore[arg-type]
         )
-        sse_job._job = _WaitedJobStub(  # type: ignore[assignment] # noqa: SLF001
+        sse_job._job = _WaitedJobStub(  # type: ignore[assignment] # ruff: ignore[private-member-access]
             job_id=job_id,
             status="succeeded",
             job_result=result_job,
@@ -652,7 +652,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Act
         with pytest.raises(
             BackendError,
-            match=r"To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data.",  # noqa: E501
+            match=r"To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data.",  # ruff: ignore[line-too-long]
         ):
             job.download_log(save_dir="destination/path")
 
@@ -677,7 +677,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Assert
         assert (
             str(e.value)
-            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # noqa: E501
+            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # ruff: ignore[line-too-long]
         )
         mock_obj.assert_called_once_with(job.job_id)
 
@@ -702,7 +702,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Assert
         assert (
             str(e.value)
-            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # noqa: E501
+            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # ruff: ignore[line-too-long]
         )
         mock_obj.assert_called_once_with(job.job_id)
 
@@ -724,7 +724,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Assert
         assert (
             str(e.value)
-            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # noqa: E501
+            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # ruff: ignore[line-too-long]
         )
         mock_obj.assert_called_once_with(job.job_id)
 
@@ -749,7 +749,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Assert
         assert (
             str(e.value)
-            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # noqa: E501
+            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # ruff: ignore[line-too-long]
         )
         mock_obj.assert_called_once_with(job.job_id)
 
@@ -769,7 +769,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Assert
         assert (
             str(e.value)
-            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # noqa: E501
+            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # ruff: ignore[line-too-long]
         )
         mock_obj.assert_called_once_with(job.job_id)
 
@@ -794,7 +794,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
         # Assert
         assert (
             str(e.value)
-            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # noqa: E501
+            == "To perform sse on OQTOPUS Cloud is failed. The response does not contain valid file data."  # ruff: ignore[line-too-long]
         )
         mock_obj.assert_called_once_with(job.job_id)
 
@@ -809,7 +809,7 @@ class TestOqtopusSseBackend:  # noqa: PLR0904
             "oqtopus_client.OqtopusClient.get_sselog",
             return_value=SimpleNamespace(file=encoded, file_name="dummy.zip"),
         )
-        backend._job = job  # noqa: SLF001
+        backend._job = job  # ruff: ignore[private-member-access]
 
         # Act
         path = backend.download_log()

@@ -5,7 +5,7 @@
 **QURI Parts OQTOPUS** is a Python library that provides a [QURI Parts](https://quri-parts.qunasys.com) backend for executing quantum programs on quantum computers via the [OQTOPUS Cloud](https://github.com/oqtopus-team/oqtopus-cloud) User API.
 
 - Package name: `quri-parts-oqtopus`
-- Python: `>=3.10,<3.14`
+- Python: `>=3.11`
 - Package manager: [uv](https://docs.astral.sh/uv/)
 - Build backend: [hatchling](https://hatch.pypa.io/)
 
