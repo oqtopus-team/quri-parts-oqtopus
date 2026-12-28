@@ -122,7 +122,7 @@ class OqtopusSamplingBackend(OqtopusJobBackendBase):
             return self._client.get_job(submitted.job_id)
         return self._client.run_job(spec)
 
-    def sample(  # noqa: PLR0917, PLR0913
+    def sample(  # ruff: ignore[too-many-positional-parameters, too-many-parameters]
         self,
         program: NonParametricQuantumCircuit | list[NonParametricQuantumCircuit],
         device_id: str,
@@ -176,7 +176,7 @@ class OqtopusSamplingBackend(OqtopusJobBackendBase):
             mitigation_info=mitigation_info,
         )
 
-    def sample_qasm(  # noqa: PLR0913, PLR0917
+    def sample_qasm(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
         self,
         program: str | list[str],
         device_id: str,

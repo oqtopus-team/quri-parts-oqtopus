@@ -43,7 +43,7 @@ class OqtopusEstimationBackend(OqtopusJobBackendBase):
             return self._client.get_job(submitted.job_id)
         return self._client.run_job(spec)
 
-    def estimate(  # noqa: PLR0917, PLR0913
+    def estimate(  # ruff: ignore[too-many-positional-parameters, too-many-parameters]
         self,
         program: NonParametricQuantumCircuit,
         operator: Operator,
@@ -98,7 +98,7 @@ class OqtopusEstimationBackend(OqtopusJobBackendBase):
             mitigation_info=mitigation_info,
         )
 
-    def estimate_qasm(  # noqa: PLR0913, PLR0917
+    def estimate_qasm(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
         self,
         program: str,
         operator: Operator,

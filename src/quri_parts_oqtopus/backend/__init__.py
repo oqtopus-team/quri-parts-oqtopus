@@ -1,4 +1,4 @@
-from quri_parts_oqtopus.backend.jobs.sampling import (  # noqa: I001
+from quri_parts_oqtopus.backend.jobs.sampling import (  # ruff: ignore[unsorted-imports]
     OqtopusSamplingBackend,
 )
 
