@@ -167,6 +167,11 @@ class OqtopusJobBase(OqtopusModelBase):  # ruff: ignore[too-many-public-methods]
         return dict(self._job.mitigation_info or {})
 
     @property
+    def mitigation_details(self) -> str | None:
+        """The error mitigation details as a JSON string, or None if unavailable."""
+        return self._job.mitigation_details
+
+    @property
     def execution_time(self) -> float:
         """The execution time of the job.
 

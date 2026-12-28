@@ -812,7 +812,8 @@ class TestOqtopusSseBackend:  # ruff: ignore[too-many-public-methods]
         backend._job = job  # ruff: ignore[private-member-access]
 
         # Act
-        path = backend.download_log()
+        with pytest.warns(DeprecationWarning, match="download_log is deprecated"):
+            path = backend.download_log()
 
         # Assert
         assert path == str(PurePath(Path.cwd()).joinpath("dummy.zip"))
@@ -842,7 +843,8 @@ class TestOqtopusSseBackend:  # ruff: ignore[too-many-public-methods]
         )
 
         # Act
-        path = backend.download_log(job_id="dummy_id")
+        with pytest.warns(DeprecationWarning, match="download_log is deprecated"):
+            path = backend.download_log(job_id="dummy_id")
 
         # Assert
         assert path == str(PurePath(Path.cwd()).joinpath("dummy.zip"))
@@ -858,8 +860,11 @@ class TestOqtopusSseBackend:  # ruff: ignore[too-many-public-methods]
         backend = OqtopusSseBackend(get_dummy_config())
 
         # Act and Assert
-        with pytest.raises(
-            ValueError, match=r"job_id is not set and no job has been executed."
+        with (
+            pytest.warns(DeprecationWarning, match="download_log is deprecated"),
+            pytest.raises(
+                ValueError, match=r"job_id is not set and no job has been executed."
+            ),
         ):
             backend.download_log()
 
@@ -875,7 +880,10 @@ class TestOqtopusSseBackend:  # ruff: ignore[too-many-public-methods]
         )
 
         # Act and Assert
-        with pytest.raises(
-            TypeError, match=r"The job with id dummy_id is not an SSE job."
+        with (
+            pytest.warns(DeprecationWarning, match="download_log is deprecated"),
+            pytest.raises(
+                TypeError, match=r"The job with id dummy_id is not an SSE job."
+            ),
         ):
             backend.download_log(job_id="dummy_id")

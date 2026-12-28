@@ -20,6 +20,7 @@ class OqtopusSamplingResult(SamplingResult):
             If the keys of ``counts`` is expressed as a bit string,
             then ``properties`` is a mapping from the index of bit string
             to the index of the quantum circuit.
+        mitigation_details: Optional JSON string containing error mitigation details.
 
     Raises:
         ValueError: If ``counts`` does not exist in result.
@@ -44,7 +45,11 @@ class OqtopusSamplingResult(SamplingResult):
 
     """
 
-    def __init__(self, result: dict[str, Any]) -> None:
+    def __init__(
+        self,
+        result: dict[str, Any],
+        mitigation_details: str | None = None,
+    ) -> None:
         super().__init__()
 
         if "counts" not in result:
@@ -52,6 +57,7 @@ class OqtopusSamplingResult(SamplingResult):
             raise ValueError(msg)
 
         self._result = result
+        self._mitigation_details = mitigation_details
         self._counts: SamplingCounts = Counter(result.get("counts"))
         self._divided_counts: dict[str, SamplingCounts] | None = None
         if result.get("divided_counts"):
@@ -72,6 +78,11 @@ class OqtopusSamplingResult(SamplingResult):
     def divided_counts(self) -> dict | None:
         """The measurement counts for each circuit, if available."""
         return self._divided_counts
+
+    @property
+    def mitigation_details(self) -> str | None:
+        """The error mitigation details as a JSON string, or None if unavailable."""
+        return self._mitigation_details
 
     def __repr__(self) -> str:
         """Return a string representation.

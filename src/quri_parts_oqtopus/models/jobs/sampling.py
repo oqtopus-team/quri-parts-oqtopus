@@ -82,7 +82,10 @@ class OqtopusSamplingJob(OqtopusJobBase):
                 for index in result["divided_counts"]
             }
 
-        return OqtopusSamplingResult(result)
+        return OqtopusSamplingResult(
+            result,
+            mitigation_details=self.mitigation_details,
+        )
 
     def __repr__(self) -> str:
         """Return a string representation of the OqtopusSamplingJob.
