@@ -14,14 +14,13 @@ classifiers = [
   "Topic :: Scientific/Engineering",
   "Topic :: Scientific/Engineering :: Physics",
   "Programming Language :: Python",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
 ]
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11"
 dependencies = [
   "certifi",
   "oqtopus-client>=1.1.6",
@@ -40,7 +39,7 @@ repository = "https://github.com/oqtopus-team/quri-parts-oqtopus"
 dev = [
   "mypy>=1.19.1",
   "pre-commit>=4.5.1",
-  "ruff>=0.15.4",
+  "ruff>=0.17.8",
 ]
 test = [
   "pytest>=9.0.2",
